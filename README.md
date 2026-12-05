@@ -9,8 +9,8 @@
   <a href="https://github.com/XulongT/R3Coach" title="arXiv link pending; opens the repository">
     <img src="https://img.shields.io/badge/arXiv-coming%20soon-lightgrey" alt="arXiv coming soon">
   </a>
-  <a href="https://github.com/XulongT/R3Coach" title="Project page link pending; opens the repository">
-    <img src="https://img.shields.io/badge/Project_Page-coming%20soon-lightgrey" alt="Project page coming soon">
+  <a href="https://xulongt.github.io/r3coach-project-page/">
+    <img src="https://img.shields.io/badge/Project-Page-2563EB" alt="Project Page">
   </a>
   <a href="https://github.com/XulongT/R3Coach">
     <img src="https://img.shields.io/badge/GitHub-R3Coach-181717?logo=github" alt="GitHub R3Coach">
