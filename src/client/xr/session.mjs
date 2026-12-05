@@ -15,6 +15,7 @@ export async function setupXR(renderer, button, status) {
   }
   if (!mode) {
     button.textContent = 'XR unavailable';
+    status.textContent = 'Desktop preview available. This device or browser does not support immersive XR.';
     return;
   }
   const label = mode === 'immersive-ar' ? 'Enter AR' : 'Enter VR';
@@ -28,14 +29,16 @@ export async function setupXR(renderer, button, status) {
         await session.end();
         return;
       }
-      session = await navigator.xr.requestSession(mode, { requiredFeatures: ['local-floor'] });
-      session.addEventListener('end', () => {
+      const nextSession = await navigator.xr.requestSession(mode, { requiredFeatures: ['local-floor'] });
+      session = nextSession;
+      nextSession.addEventListener('end', () => {
+        if (session !== nextSession) return;
         session = null;
         button.textContent = label;
-        button.disabled = false;
         status.textContent = 'Returned to desktop preview.';
       }, { once: true });
-      await renderer.xr.setSession(session);
+      await renderer.xr.setSession(nextSession);
+      if (session !== nextSession) return;
       button.textContent = 'Exit XR';
       status.textContent = 'XR scene preview active.';
     } catch (error) {
